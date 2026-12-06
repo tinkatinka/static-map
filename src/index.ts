@@ -181,7 +181,7 @@ export interface StaticMapOptions {
 	/** Tile max zoom */
 	tileMaxZoom: number;
 	/** Tile cache base path or `undefined` if no cache shall be used */
-	tileCache?: string;
+	tileCache?: string | undefined;
 	/** Tile loading timeout [ms] */
 	tileTimeout: number;
 	/** User agent string to transmit when loading tiles */
@@ -287,7 +287,7 @@ export class StaticMap {
 	readonly options: StaticMapOptions;
 
 	/** A tile cache, if desired */
-	private readonly cache?: TileCache;
+	private readonly cache?: TileCache | undefined;
 	/** An array of overlays */
 	private readonly overlays: StaticMapOverlay[];
 
